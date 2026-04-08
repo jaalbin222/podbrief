@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #6c5ce7;
+  --color-brand-light: #a29bfe;
+  --color-brand-dark: #4834d4;
+  --color-surface: #1a1a2e;
+  --color-surface-light: #16213e;
+  --color-surface-lighter: #0f3460;
+  --color-accent: #e94560;
+  --color-text: #eaeaea;
+  --color-text-muted: #8892b0;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Markdown output styling */
+.prose-podcast h2 {
+  color: var(--color-brand-light);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-podcast h3 {
+  color: var(--color-text);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose-podcast strong {
+  color: var(--color-brand-light);
+}
+
+.prose-podcast ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.prose-podcast li {
+  margin: 0.25rem 0;
+  line-height: 1.6;
+}
+
+.prose-podcast blockquote {
+  border-left: 3px solid var(--color-brand);
+  padding-left: 1rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 0.75rem 0;
+}
+
+.prose-podcast p {
+  margin: 0.5rem 0;
+  line-height: 1.7;
+}
+
+.prose-podcast code {
+  background: var(--color-surface-lighter);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+/* Streaming cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.streaming-cursor::after {
+  content: "\25CA";
+  animation: blink 1s step-end infinite;
+  color: var(--color-brand-light);
+  margin-left: 2px;
+}
+
+/* Drag and drop zone */
+.drop-zone {
+  border: 2px dashed var(--color-text-muted);
+  transition: all 0.2s ease;
+}
+
+.drop-zone:hover,
+.drop-zone.dragging {
+  border-color: var(--color-brand);
+  background: rgba(108, 92, 231, 0.05);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-lighter);
+  border-radius: 3px;
+}
